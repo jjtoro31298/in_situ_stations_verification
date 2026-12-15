@@ -25,7 +25,7 @@ Station rainfall records are often used as reference data, but they have gaps, d
 ### Repository structure
 ```
 ├── src/
-│   └── 5_Verifica_estaciones_ISAGEN.py   # station review and comparison
+│   └── 5_Verifica_estaciones.py   # station review and comparison
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -33,19 +33,19 @@ Station rainfall records are often used as reference data, but they have gaps, d
 
 ### Requirements and usage
 - Python 3 with the packages in `requirements.txt`.
-- Edit the three folders at the top of the script (`ruta_datos`, `ruta_estaciones_isagen`, `ruta_fig`).
+- Edit the three folders at the top of the script (`ruta_datos`, `ruta_estaciones_company`, `ruta_fig`).
 - Expected input layout:
   - `ruta_datos/IDEAM_unido/Estaciones_filtro.xlsx` (sheet `estaciones`, columns `Latitud`, `Longitud`, `DEPARTAMENTO`; the station name carries its code in brackets).
   - `ruta_datos/IDEAM_unido/<DEPARTAMENTO>/<department in lower case>_<code>.csv` (daily series, column `Valor`).
-  - `ruta_estaciones_isagen/Estaciones_Validacion_PPT.csv` (separator `;`, columns `LON2`, `LAT2`, `Central`, `File_Name`).
-  - `ruta_estaciones_isagen/01_ISAGEN/PPT/<File_Name>.csv` (intraday series, columns `Valor` and the quality code).
-  - `ruta_fig/3_Est_ISAGEN/2_Interpolados/<filtro>/` and `ruta_fig/3_Est_ISAGEN/0_Cercanas_IDEAM/1_Compara/` must exist; the basin subfolders are created automatically.
+  - `ruta_estaciones_company/Estaciones_Validacion_PPT.csv` (separator `;`, columns `LON2`, `LAT2`, `Central`, `File_Name`).
+  - `ruta_estaciones_company/01_company/PPT/<File_Name>.csv` (intraday series, columns `Valor` and the quality code).
+  - `ruta_fig/3_Est_company/2_Interpolados/<filtro>/` and `ruta_fig/3_Est_company/0_Cercanas_IDEAM/1_Compara/` must exist; the basin subfolders are created automatically.
 - The two analyses are in separate `if True:` blocks; change one to `False` to run only the other.
-- Run: `python 5_Verifica_estaciones_ISAGEN.py`
+- Run: `python 5_Verifica_estaciones_company.py`
 
 ### Output
-- `3_Est_ISAGEN/2_Interpolados/<filtro>/<basin>/PPT_<station>_Series_<basin>_<filtro>.png`
-- `3_Est_ISAGEN/0_Cercanas_IDEAM/1_Compara/<basin>/PPT_<station>_Series_<basin>.png`
+- `3_Est_company/2_Interpolados/<filtro>/<basin>/PPT_<station>_Series_<basin>_<filtro>.png`
+- `3_Est_company/0_Cercanas_IDEAM/1_Compara/<basin>/PPT_<station>_Series_<basin>.png`
 
 ### Data availability
 The station lists and the rainfall series are **not included**: they belong to third parties and/or are restricted-use. The expected inputs are described above.
@@ -75,7 +75,7 @@ Los registros de precipitación de estaciones se usan con frecuencia como datos 
 ### Estructura del repositorio
 ```
 ├── src/
-│   └── 5_Verifica_estaciones_ISAGEN.py   # revisión y comparación de estaciones
+│   └── 5_Verifica_estaciones_company.py   # revisión y comparación de estaciones
 ├── requirements.txt
 ├── .gitignore
 └── README.md
@@ -83,19 +83,19 @@ Los registros de precipitación de estaciones se usan con frecuencia como datos 
 
 ### Requisitos y uso
 - Python 3 con los paquetes de `requirements.txt`.
-- Editar las tres carpetas al inicio del script (`ruta_datos`, `ruta_estaciones_isagen`, `ruta_fig`).
+- Editar las tres carpetas al inicio del script (`ruta_datos`, `ruta_estaciones_company`, `ruta_fig`).
 - Organización esperada de las entradas:
   - `ruta_datos/IDEAM_unido/Estaciones_filtro.xlsx` (hoja `estaciones`, columnas `Latitud`, `Longitud`, `DEPARTAMENTO`; el nombre de la estación lleva su código entre corchetes).
   - `ruta_datos/IDEAM_unido/<DEPARTAMENTO>/<departamento en minúsculas>_<código>.csv` (serie diaria, columna `Valor`).
-  - `ruta_estaciones_isagen/Estaciones_Validacion_PPT.csv` (separador `;`, columnas `LON2`, `LAT2`, `Central`, `File_Name`).
-  - `ruta_estaciones_isagen/01_ISAGEN/PPT/<File_Name>.csv` (serie intradiaria, columnas `Valor` y el código de calidad).
-  - `ruta_fig/3_Est_ISAGEN/2_Interpolados/<filtro>/` y `ruta_fig/3_Est_ISAGEN/0_Cercanas_IDEAM/1_Compara/` deben existir; las subcarpetas por cuenca se crean automáticamente.
+  - `ruta_estaciones_company/Estaciones_Validacion_PPT.csv` (separador `;`, columnas `LON2`, `LAT2`, `Central`, `File_Name`).
+  - `ruta_estaciones_company/01_company/PPT/<File_Name>.csv` (serie intradiaria, columnas `Valor` y el código de calidad).
+  - `ruta_fig/3_Est_company/2_Interpolados/<filtro>/` y `ruta_fig/3_Est_company/0_Cercanas_IDEAM/1_Compara/` deben existir; las subcarpetas por cuenca se crean automáticamente.
 - Los dos análisis están en bloques `if True:` separados; cambiar uno a `False` para ejecutar solo el otro.
-- Ejecutar: `python 5_Verifica_estaciones_ISAGEN.py`
+- Ejecutar: `python 5_Verifica_estaciones_company.py`
 
 ### Resultados
-- `3_Est_ISAGEN/2_Interpolados/<filtro>/<cuenca>/PPT_<estación>_Series_<cuenca>_<filtro>.png`
-- `3_Est_ISAGEN/0_Cercanas_IDEAM/1_Compara/<cuenca>/PPT_<estación>_Series_<cuenca>.png`
+- `3_Est_company/2_Interpolados/<filtro>/<cuenca>/PPT_<estación>_Series_<cuenca>_<filtro>.png`
+- `3_Est_company/0_Cercanas_IDEAM/1_Compara/<cuenca>/PPT_<estación>_Series_<cuenca>.png`
 
 ### Disponibilidad de datos
 Los listados de estaciones y las series de precipitación **no se incluyen**: son de terceros y/o de uso restringido. Las entradas esperadas están descritas arriba.
