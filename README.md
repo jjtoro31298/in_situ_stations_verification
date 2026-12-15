@@ -1,17 +1,18 @@
 # Precipitation Station Review – Company Stations vs IDEAM Stations
 **Review of station rainfall records and comparison with the nearest stations of the national network (Python)**
+
 **Revisión de registros de precipitación de estaciones y comparación con las estaciones más cercanas de la red nacional (Python)**
 
 ---
 
-## 🇬🇧 English
+## English
 
 ### Overview
 Station rainfall records are often used as reference data, but they have gaps, doubtful values and, in some cases, a station of the national network measuring almost the same thing a few kilometres away. This script reviews the precipitation records of a company's stations in five basins and compares each one with the closest **IDEAM** station.
 
 ### How it works
 **1. Review of the station series**
-1. For each basin (Jaguas, San Carlos, Miel I, Sogamoso and Amoya; the San Carlos basin also includes the Calderas stations) and each station in the list, the intraday precipitation file is read.
+1. For each basin and each station in the list, the intraday precipitation file is read.
 2. Negative values are removed. The variable `filtro` selects whether no quality filter is applied (`'sin_filtro'`, default) or only the records with quality code 51 are kept (`'con_filtro'`).
 3. The series is aggregated to daily totals and plotted.
 
@@ -54,14 +55,14 @@ The station lists and the rainfall series are **not included**: they belong to t
 
 ---
 
-## 🇪🇸 Español
+## Español
 
 ### Descripción general
 Los registros de precipitación de estaciones se usan con frecuencia como datos de referencia, pero tienen vacíos, valores dudosos y, en algunos casos, una estación de la red nacional que mide casi lo mismo a pocos kilómetros. Este script revisa los registros de precipitación de las estaciones de una empresa en cinco cuencas y compara cada una con la estación **IDEAM** más cercana.
 
 ### Cómo funciona
 **1. Revisión de las series de las estaciones**
-1. Para cada cuenca (Jaguas, San Carlos, Miel I, Sogamoso y Amoya; la cuenca San Carlos incluye también las estaciones de Calderas) y cada estación de la lista, se lee el archivo de precipitación intradiaria.
+1. Para cada cuenca y cada estación de la lista, se lee el archivo de precipitación intradiaria.
 2. Se eliminan los valores negativos. La variable `filtro` define si no se aplica filtro de calidad (`'sin_filtro'`, por defecto) o si solo se conservan los registros con código de calidad 51 (`'con_filtro'`).
 3. La serie se agrega a totales diarios y se grafica.
 
