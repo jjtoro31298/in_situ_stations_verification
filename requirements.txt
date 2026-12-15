@@ -1,0 +1,8 @@
+numpy
+pandas
+geopandas
+shapely
+matplotlib
+openpyxl     # to read Estaciones_filtro.xlsx
+xarray       # imported by the script
+cartopy      # imported by the script
